@@ -31,8 +31,8 @@ description: Use when updating dependencies, applying security advisories (GHSA/
 4. **パッケージとロックファイルの更新**
    - 直接依存がある場合：対象テンプレートの `package.json` を更新し、`pnpm -C <template> install` を実行する。
    - 間接依存のみの場合：`pnpm -C <template> update <package>` を実行し、`pnpm -C <template> why <package>` で解決バージョンを確認する。
-5. **テンプレート全体のバージョン同期（必要な場合）**
-   - 全テンプレートの `package.json` の `"version"` を揃える。
-   - ルートの `README.md`（および存在する場合は `CHANGELOG.md`・契約テスト）のバージョン記載を一致させる。
+5. **テンプレート全体のバージョン同期（原則必須）**
+   - 依存・要件のアップデート時は、全テンプレートの `package.json` の `"version"` を揃えて引き上げる。
+   - ルートの `README.md`、`CHANGELOG.md`、契約テスト（`tests/template-contract.test.mjs`）のバージョン記載を必ず一致させる。
 6. **横断検証**
    - `template-verification` スキルを実行し、全テンプレートのテスト・lint・build・ロックファイル差分を確認する。
