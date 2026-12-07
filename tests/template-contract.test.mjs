@@ -22,7 +22,7 @@ for (const template of templates) {
   test(`${template}: 対応するビルドツールと共通ツールチェーンを使う`, async () => {
     const packageJson = await readJson(`${template}/package.json`);
 
-    assert.equal(packageJson.version, '1.5.1');
+    assert.equal(packageJson.version, '1.5.2');
     if (viteTemplates.includes(template)) {
       const viteSpec = packageJson.devDependencies.vite;
       assert.match(viteSpec, /^\^8\.\d+\.\d+$/);
@@ -80,7 +80,7 @@ test('ルート資料がVite 8と資料ファースト開発を定義する', as
   ]);
 
   assert.match(readme, /Vite 8/);
-  assert.match(readme, /現在のバージョンは`1\.5\.1`です/);
+  assert.match(readme, /現在のバージョンは`1\.5\.2`です/);
   assert.match(requirements, /資料.*テスト.*実装.*整理/s);
   assert.match(agents, /実装より先に資料を更新/);
 });
