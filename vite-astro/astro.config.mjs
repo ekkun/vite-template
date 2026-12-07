@@ -15,8 +15,10 @@ export default defineConfig({
     port: 8080,
   },
   vite: {
-    css: {
-      devSourcemap: true,
+    dev: {
+      sourcemap: {
+        css: true,
+      },
     },
     build: {
       assetsInlineLimit: 0,

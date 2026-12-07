@@ -101,9 +101,14 @@ export default defineConfig(({ mode }) => {
 
     root: path.resolve(import.meta.dirname, 'src'),
 
+    dev: {
+      sourcemap: {
+        css: true
+      }
+    },
+
     css: {
       transformer: 'postcss',
-      devSourcemap: true,
       preprocessorOptions: {
         scss: {
           api: 'modern-compiler'

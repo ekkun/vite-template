@@ -49,6 +49,19 @@ for (const template of templates) {
     assert.match(config, /server:\s*{[\s\S]*?port:\s*5173/);
   });
 
+  test(`${template}: 非推奨のcss.devSourcemapを使わずdev.sourcemap.cssを使う`, async () => {
+    const configName =
+      template === 'vite-astro'
+        ? 'astro.config.mjs'
+        : template === 'vite-react'
+          ? 'vite.config.ts'
+          : 'vite.config.mjs';
+    const config = await readProjectFile(`${template}/${configName}`);
+
+    assert.doesNotMatch(config, /\bdevSourcemap\b/);
+    assert.match(config, /dev:\s*\{[\s\S]*?sourcemap:\s*\{[\s\S]*?css:\s*true/);
+  });
+
   test(`${template}: ロックファイル内のViteがGHSA-p4f5-76q4-ffq7対策済み(>=8.4.1)である`, async () => {
     const lockfile = await readProjectFile(`${template}/pnpm-lock.yaml`);
     const matches = [...lockfile.matchAll(/\bvite@(\d+\.\d+\.\d+)/g)];
