@@ -113,6 +113,7 @@ test('外部ガイドライン群が frontend-design/references/external-guides.
     '84emllc/claude-wcag-skill',
     'styles.refero.design',
     'mcpservers.org/ja/agent-skills',
+    'antfu/skills',
   ];
 
   for (const keyword of requiredRefs) {

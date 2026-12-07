@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | Modern Web Guidance | https://github.com/GoogleChrome/modern-web-guidance | HTML/CSS/クライアントJSの最新標準ベストプラクティス |
 | Chrome DevTools MCP | https://github.com/ChromeDevTools/chrome-devtools-mcp | 実ブラウザでの表示・a11y・LCP・ネットワーク・メモリ検証 |
+| Vite (`antfu/skills`) | https://github.com/antfu/skills (`--skill vite`) | Vite 公式ドキュメントベースの準公式スキル（Rolldown / Oxc / Plugin API 対応） |
 
 ## フロントエンド設計・品質・a11y リファレンス
 
