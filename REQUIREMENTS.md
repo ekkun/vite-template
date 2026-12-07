@@ -25,7 +25,7 @@
 
 - Viteテンプレートは8系の正式な `vite` パッケージ（GHSA-p4f5-76q4-ffq7対策済みの8.3.8以上）を使う。
 - Astroテンプレートは7系の正式な`astro`パッケージを使い、Astro内蔵のViteもGHSA-p4f5-76q4-ffq7対策済みバージョンを使う。
-- ViteテンプレートはNode.js `^20.19.0 || >=22.12.0`、AstroテンプレートはNode.js `>=22.23.4`を使う。
+- 全テンプレートはNode.js `>=26.0.0`を使う。
 - パッケージ管理はpnpmに統一する。
 - 5テンプレートの開発サーバーは`http://localhost:5173`に統一する。
 - ViteテンプレートのJavaScript圧縮はVite 8標準のOxcを使う。

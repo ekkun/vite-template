@@ -13,7 +13,7 @@ test('Astro 7を使い、共通ポートで静的HTMLを生成する', async () 
 
   assert.match(packageJson.devDependencies.astro, /^\^7\./);
   assert.equal(packageJson.packageManager, 'pnpm@10.32.1');
-  assert.equal(packageJson.engines.node, '>=22.23.4');
+  assert.equal(packageJson.engines.node, '>=26.0.0');
   assert.match(config, /output:\s*['"]static['"]/);
   assert.match(config, /format:\s*['"]preserve['"]/);
   assert.match(config, /server:\s*{[\s\S]*?port:\s*5173/);
