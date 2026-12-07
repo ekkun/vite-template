@@ -14,7 +14,7 @@ Vite 8またはAstro 7対応のスターターキット集です。作りたい�
 
 ## 開始手順
 
-選んだテンプレートのディレクトリで実行します。
+選んだテンプレートのディレクトリで実行します（macOS / Windows 共通）。
 
 ```sh
 pnpm install
@@ -41,6 +41,35 @@ flowchart LR
 | `pnpm preview` | ビルド結果を確認する |
 | `pnpm test` | テンプレートの要件を確認する |
 
-## 開発方針
+## 開発方針・Agent / Skill 構成
 
-要件、開発順序、完了条件は[要件定義](./REQUIREMENTS.md)を参照してください。エージェントは[Agent Instructions](./AGENTS.md)に従います。
+要件、開発順序、完了条件は[要件定義](./REQUIREMENTS.md)を参照してください。エージェントは[Agent Instructions](./AGENTS.md)を常設ルールとして読み込み、作業に応じて `.agents/skills/` のスキルを利用します（トークン消費を抑えるため、常設ルールは短く保ち詳細手順はスキルへ分離しています）。
+
+| スキル | 用途 |
+| --- | --- |
+| `template-change-workflow` | テンプレートの設定変更・追加・資料作成（ADHD配慮・再現可能プロンプト・構成図）の手順 |
+| `template-dependency-update` | 依存パッケージ更新・セキュリティ対応・バージョン同期の手順 |
+| `template-verification` | 全テンプレート横断のテスト・lint・build・差分確認の手順 |
+| `frontend-design` | UI設計・`DESIGN.md`・WCAG/品質ガイドライン参照の軽量入口（詳細は `references/` へ分離） |
+| `webapp-testing` | ブラウザ表示・動作確認・Chrome DevTools MCP / 自動テスト検証の軽量入口 |
+| `skill-creator` | トークン消費を抑えた新規スキル作成・重複防止チェック手順 |
+
+```text
+.
+├── AGENTS.md
+├── README.md
+├── REQUIREMENTS.md
+├── tests/
+│   ├── agent-skills.test.mjs
+│   └── template-contract.test.mjs
+└── .agents/
+    └── skills/
+        ├── template-change-workflow/SKILL.md
+        ├── template-dependency-update/SKILL.md
+        ├── template-verification/SKILL.md
+        ├── frontend-design/
+        │   ├── SKILL.md
+        │   └── references/external-guides.md
+        ├── webapp-testing/SKILL.md
+        └── skill-creator/SKILL.md
+```
