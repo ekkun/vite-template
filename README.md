@@ -1,47 +1,49 @@
-# vite-template
+# Web Template
 
-Vite で作ったスターターキット集です。作りたいサイトに合うテンプレートを1つ選んで使います。
+Vite 8またはAstro 7対応のスターターキット集です。作りたいサイトに合うものを1つ選んでください。
 
-## テンプレート一覧
+現在のバージョンは`1.5.1`です。変更内容は[Changelog](./CHANGELOG.md)を参照してください。
 
-| テンプレート | 用途 | 画像最適化 |
-| --- | --- | --- |
-| [vite-ejs](./vite-ejs) | EJS + SCSS 静的サイト | あり |
-| [vite-ejs-lite](./vite-ejs-lite) | EJS + SCSS 静的サイト（軽量版） | なし |
-| [vite-pug](./vite-pug) | Pug + SCSS 静的サイト | あり |
-| [vite-react](./vite-react) | React / JSX + SCSS サイト | なし |
+| 作りたいもの | 選ぶテンプレート |
+| --- | --- |
+| Reactサイト | [Vite + React + Sass](./vite-react) |
+| 部品を分割する新規静的サイト | [Astro + Sass](./vite-astro) |
+| シンプルなEJSサイト | [Vite + EJS + Sass Lite](./vite-ejs-lite) |
+| 画像最適化を含むEJSサイト | [Vite + EJS + Sass](./vite-ejs) |
+| 既存Pug案件 | [Vite + Pug + Sass](./vite-pug) |
 
-## 開始手順（例）
+## 開始手順
 
 選んだテンプレートのディレクトリで実行します（macOS / Windows 共通）。
 
 ```sh
-cd vite-ejs-lite
 pnpm install
 pnpm dev
 ```
 
-## 構成図
+開発サーバーは <http://localhost:5173> で確認できます。
 
 ```mermaid
 flowchart LR
-  U[開発者 / エージェント] --> R[AGENTS.md<br/>常設ルール]
-  R --> S1[template-change-workflow<br/>資料ファースト変更]
-  R --> S2[template-dependency-update<br/>依存・脆弱性・版更新]
-  R --> S3[template-verification<br/>横断テスト・lint・build]
-  S1 & S2 & S3 --> T1[vite-ejs]
-  S1 & S2 & S3 --> T2[vite-ejs-lite]
-  S1 & S2 & S3 --> T3[vite-pug]
-  S1 & S2 & S3 --> T4[vite-react]
+  A[新規の静的サイト] --> B{共通部品を使う?}
+  B -->|はい| C[vite-astro]
+  B -->|既存EJSを維持| D[vite-ejs-lite / vite-ejs]
+  A -->|Reactアプリ| E[vite-react]
+  A -->|既存Pugを維持| F[vite-pug]
 ```
 
-## 開発・保守向け Agent / Skill 構成
+## 共通コマンド
 
-このリポジトリを保守・更新するエージェントは、ルートの [AGENTS.md](./AGENTS.md) を常設ルールとして読み込み、作業に応じて `.agents/skills/` のスキルを利用します（トークン消費を抑えるため、常設ルールは短く保ち詳細手順はスキルへ分離しています）。
+| コマンド | 用途 |
+| --- | --- |
+| `pnpm dev` | 開発サーバーを起動する |
+| `pnpm build` | `dist`へ公開用ファイルを生成する |
+| `pnpm preview` | ビルド結果を確認する |
+| `pnpm test` | テンプレートの要件を確認する |
 
-- **開発サイクル**: 資料更新（資料ファースト） → テスト（TDD） → 最小実装（KISS・後方互換なし） → 最終確認
-- **優先順位**: セキュリティ第一、アクセシビリティ（a11y）第二
-- **出力・運用**: Markdown 形式、コミット・PR は日本語、Windows 環境の差異を考慮
+## 開発方針・Agent / Skill 構成
+
+要件、開発順序、完了条件は[要件定義](./REQUIREMENTS.md)を参照してください。エージェントは[Agent Instructions](./AGENTS.md)を常設ルールとして読み込み、作業に応じて `.agents/skills/` のスキルを利用します（トークン消費を抑えるため、常設ルールは短く保ち詳細手順はスキルへ分離しています）。
 
 | スキル | 用途 |
 | --- | --- |
@@ -56,8 +58,10 @@ flowchart LR
 .
 ├── AGENTS.md
 ├── README.md
+├── REQUIREMENTS.md
 ├── tests/
-│   └── agent-skills.test.mjs
+│   ├── agent-skills.test.mjs
+│   └── template-contract.test.mjs
 └── .agents/
     └── skills/
         ├── template-change-workflow/SKILL.md
