@@ -11,18 +11,30 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readProjectFile = (file) => readFile(path.join(root, file), 'utf8');
 const readJson = async (file) => JSON.parse(await readProjectFile(file));
 
+const isVersionAtLeast = (version, [minMajor, minMinor, minPatch]) => {
+  const [major, minor, patch] = version.split('.').map(Number);
+  if (major !== minMajor) return major > minMajor;
+  if (minor !== minMinor) return minor > minMinor;
+  return patch >= minPatch;
+};
+
 for (const template of templates) {
   test(`${template}: 対応するビルドツールと共通ツールチェーンを使う`, async () => {
     const packageJson = await readJson(`${template}/package.json`);
 
     assert.equal(packageJson.version, '1.5.1');
     if (viteTemplates.includes(template)) {
-      assert.match(packageJson.devDependencies.vite, /^\^8\.3\.(?:[8-9]|\d{2,})$/);
+      const viteSpec = packageJson.devDependencies.vite;
+      assert.match(viteSpec, /^\^8\.\d+\.\d+$/);
+      assert.ok(
+        isVersionAtLeast(viteSpec.slice(1), [8, 4, 1]),
+        `${template} の vite(${viteSpec}) は ^8.4.1 以上であること`
+      );
     } else {
       assert.match(packageJson.devDependencies.astro, /^\^7\./);
     }
     assert.equal(packageJson.packageManager, 'pnpm@10.32.1');
-    assert.equal(packageJson.engines.node, template === 'vite-astro' ? '>=22.23.4' : '^20.19.0 || >=22.12.0');
+    assert.equal(packageJson.engines.node, '>=26.0.0');
     assert.match(packageJson.scripts.test, /node --test .*\.test\.mjs/);
   });
 
@@ -37,19 +49,16 @@ for (const template of templates) {
     assert.match(config, /server:\s*{[\s\S]*?port:\s*5173/);
   });
 
-  test(`${template}: ロックファイル内のViteがGHSA-p4f5-76q4-ffq7対策済み(>=8.3.8)である`, async () => {
+  test(`${template}: ロックファイル内のViteがGHSA-p4f5-76q4-ffq7対策済み(>=8.4.1)である`, async () => {
     const lockfile = await readProjectFile(`${template}/pnpm-lock.yaml`);
     const matches = [...lockfile.matchAll(/\bvite@(\d+\.\d+\.\d+)/g)];
     assert.ok(matches.length > 0, `${template} に vite の依存関係が存在すること`);
     for (const match of matches) {
       const version = match[1];
-      const [major, minor, patch] = version.split('.').map(Number);
-      if (major === 8 && minor === 3) {
-        assert.ok(
-          patch >= 8,
-          `${template} の vite@${version} はGHSA-p4f5-76q4-ffq7対策済み(>=8.3.8)であること`
-        );
-      }
+      assert.ok(
+        isVersionAtLeast(version, [8, 4, 1]),
+        `${template} の vite@${version} は >=8.4.1 であること`
+      );
     }
   });
 }
