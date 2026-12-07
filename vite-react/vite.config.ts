@@ -63,9 +63,14 @@ export default defineConfig(({ mode }) => {
       },
     },
 
+    dev: {
+      sourcemap: {
+        css: true,
+      },
+    },
+
     css: {
       transformer: 'postcss',
-      devSourcemap: true,
       preprocessorOptions: {
         scss: {
           api: 'modern-compiler',
