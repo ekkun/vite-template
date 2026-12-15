@@ -22,13 +22,13 @@ for (const template of templates) {
   test(`${template}: 対応するビルドツールと共通ツールチェーンを使う`, async () => {
     const packageJson = await readJson(`${template}/package.json`);
 
-    assert.equal(packageJson.version, '1.5.2');
+    assert.equal(packageJson.version, '1.5.3');
     if (viteTemplates.includes(template)) {
       const viteSpec = packageJson.devDependencies.vite;
       assert.match(viteSpec, /^\^8\.\d+\.\d+$/);
       assert.ok(
-        isVersionAtLeast(viteSpec.slice(1), [8, 4, 1]),
-        `${template} の vite(${viteSpec}) は ^8.4.1 以上であること`
+        isVersionAtLeast(viteSpec.slice(1), [8, 4, 2]),
+        `${template} の vite(${viteSpec}) は ^8.4.2 以上であること`
       );
     } else {
       assert.match(packageJson.devDependencies.astro, /^\^7\./);
@@ -62,15 +62,15 @@ for (const template of templates) {
     assert.match(config, /dev:\s*\{[\s\S]*?sourcemap:\s*\{[\s\S]*?css:\s*true/);
   });
 
-  test(`${template}: ロックファイル内のViteがGHSA-p4f5-76q4-ffq7対策済み(>=8.4.1)である`, async () => {
+  test(`${template}: ロックファイル内のViteがGHSA-p4f5-76q4-ffq7対策済み(>=8.4.2)である`, async () => {
     const lockfile = await readProjectFile(`${template}/pnpm-lock.yaml`);
     const matches = [...lockfile.matchAll(/\bvite@(\d+\.\d+\.\d+)/g)];
     assert.ok(matches.length > 0, `${template} に vite の依存関係が存在すること`);
     for (const match of matches) {
       const version = match[1];
       assert.ok(
-        isVersionAtLeast(version, [8, 4, 1]),
-        `${template} の vite@${version} は >=8.4.1 であること`
+        isVersionAtLeast(version, [8, 4, 2]),
+        `${template} の vite@${version} は >=8.4.2 であること`
       );
     }
   });
@@ -93,7 +93,7 @@ test('ルート資料がVite 8と資料ファースト開発を定義する', as
   ]);
 
   assert.match(readme, /Vite 8/);
-  assert.match(readme, /現在のバージョンは`1\.5\.2`です/);
+  assert.match(readme, /現在のバージョンは`1\.5\.3`です/);
   assert.match(requirements, /資料.*テスト.*実装.*整理/s);
   assert.match(agents, /実装より先に資料を更新/);
 });
