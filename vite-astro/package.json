@@ -1,7 +1,7 @@
 {
   "name": "vite-astro-template",
   "description": "Astro + Sass static site template",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "keywords": [
     "astro",
     "vite",
@@ -27,9 +27,9 @@
     "update:all": "pnpm update -L"
   },
   "devDependencies": {
-    "astro": "^7.4.14",
-    "rimraf": "^6.1.4",
-    "sass": "^1.108.2"
+    "astro": "^7.5.1",
+    "rimraf": "^6.1.5",
+    "sass": "^1.109.0"
   },
   "dependencies": {
     "kiso.css": "^1.2.5"
